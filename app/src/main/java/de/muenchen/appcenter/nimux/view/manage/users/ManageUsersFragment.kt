@@ -112,7 +112,8 @@ class ManageUsersFragment : Fragment(), ManageUserAdapter.OnItemClickListener {
 
     private fun doOther() {
         binding.userListRv.apply {
-            setHasFixedSize(true)
+            setHasFixedSize(false)
+            itemAnimator = null
             layoutManager = LinearLayoutManager(requireContext())
             addOnScrollListener(object : RecyclerView.OnScrollListener() {
                 var fabVis = binding.addUserFab.isVisible
