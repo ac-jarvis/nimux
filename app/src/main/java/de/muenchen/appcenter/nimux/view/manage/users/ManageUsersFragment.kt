@@ -140,7 +140,10 @@ class ManageUsersFragment : Fragment(), ManageUserAdapter.OnItemClickListener {
 
         viewModel.navToAddUser.observe(viewLifecycleOwner) { navToAddUser ->
             if (navToAddUser) {
-                findNavController().navigate(R.id.action_manageUsersFragment_to_addUserFragment)
+                viewModel.onNavToAddUserHandled()
+                if (findNavController().currentDestination?.id == R.id.manageUsersFragment) {
+                    findNavController().navigate(R.id.action_manageUsersFragment_to_addUserFragment)
+                }
             }
         }
 
