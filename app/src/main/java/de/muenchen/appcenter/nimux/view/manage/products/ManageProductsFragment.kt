@@ -33,6 +33,7 @@ import de.muenchen.appcenter.nimux.util.getProductIcon
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class ManageProductsFragment : Fragment(), ManageProductsAdapter.OnItemClickListener {
 
@@ -53,7 +54,7 @@ class ManageProductsFragment : Fragment(), ManageProductsAdapter.OnItemClickList
         binding.lifecycleOwner = viewLifecycleOwner
 
         binding.addProductFab.setOnClickListener {
-            findNavController().navigate(ManageProductsFragmentDirections.actionManageProductsFragmentToAddProductFragment())
+            navigateSafely(ManageProductsFragmentDirections.actionManageProductsFragmentToAddProductFragment())
         }
 
         binding.productListRv.apply {
@@ -133,7 +134,7 @@ class ManageProductsFragment : Fragment(), ManageProductsAdapter.OnItemClickList
     override fun onItemClick(documentSnapshot: DocumentSnapshot, position: Int) {
         val currentProduct: Product = documentSnapshot.toObject(Product::class.java)!!
         binding.productListRv.isVerticalScrollBarEnabled = false
-        findNavController().navigate(
+        navigateSafely(
             ManageProductsFragmentDirections.actionManageProductsFragmentToProductItemFragment(
                 currentProduct
             )

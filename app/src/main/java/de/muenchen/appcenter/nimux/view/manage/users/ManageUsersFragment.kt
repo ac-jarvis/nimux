@@ -31,6 +31,7 @@ import de.muenchen.appcenter.nimux.viewmodel.manage.users.ManageUsersViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class ManageUsersFragment : Fragment(), ManageUserAdapter.OnItemClickListener {
 
@@ -89,7 +90,7 @@ class ManageUsersFragment : Fragment(), ManageUserAdapter.OnItemClickListener {
         binding.userListRv.isVerticalScrollBarEnabled = false
         val action =
             ManageUsersFragmentDirections.actionManageUsersFragmentToManageUserItem(currentUser)
-        findNavController().navigate(action)
+        navigateSafely(action)
 
     }
 
@@ -140,7 +141,7 @@ class ManageUsersFragment : Fragment(), ManageUserAdapter.OnItemClickListener {
 
         viewModel.navToAddUser.observe(viewLifecycleOwner) { navToAddUser ->
             if (navToAddUser) {
-                findNavController().navigate(R.id.action_manageUsersFragment_to_addUserFragment)
+                navigateSafely(R.id.action_manageUsersFragment_to_addUserFragment)
             }
         }
 

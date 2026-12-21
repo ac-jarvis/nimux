@@ -13,6 +13,7 @@ import de.muenchen.appcenter.nimux.R
 import de.muenchen.appcenter.nimux.databinding.FragmentFeedbackBinding
 import de.muenchen.appcenter.nimux.util.FeedbackDoc
 
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 class FeedbackFragment : Fragment() {
 
     private var _binding: FragmentFeedbackBinding? = null
@@ -47,7 +48,7 @@ class FeedbackFragment : Fragment() {
                         Toast.makeText(requireContext(),
                             getString(R.string.feedback_success_toast_message),
                             Toast.LENGTH_LONG).show()
-                        findNavController().popBackStack()
+                        popBackStackSafely()
                     }.addOnFailureListener {
                         Toast.makeText(requireContext(),
                             getString(R.string.feedback_error_occurred_toast_message) + "\n" + it.localizedMessage,

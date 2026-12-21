@@ -36,6 +36,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.math.sqrt
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class HomeFragment : Fragment(), UserAdapter.UserItemClickListener {
 
@@ -144,7 +145,7 @@ class HomeFragment : Fragment(), UserAdapter.UserItemClickListener {
         val action = HomeFragmentDirections.actionNavHomeToHomeProductFragment(user, false)
         // prevent click on two items at the same time which leads to navigation problem
         if (findNavController().currentDestination?.id == R.id.nav_home_manual) {
-            findNavController().navigate(action, extras)
+            navigateSafely(action, extras)
         }
     }
 
